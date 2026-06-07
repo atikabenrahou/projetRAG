@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI-powered research assistant that answers questions with citations from your course materials.">
+  <title>RAG Research Assistant — AI Study Partner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-gradient"></div>
+
+  <!-- Header -->
+  <header class="header" id="app-header">
+    <div class="header-brand">
+      <div class="header-logo">📚</div>
+      <div>
+        <h1 class="header-title">Research Assistant</h1>
+      </div>
+    </div>
+    <div class="header-status">
+      <span class="status-dot" id="status-dot"></span>
+      <span class="status-text" id="status-text">Connecting...</span>
+    </div>
+  </header>
+
+  <!-- Main three-column layout -->
+  <main class="main-layout" id="main-layout">
+
+    <!-- Left: Sources sidebar -->
+    <aside class="sidebar" id="sources-sidebar">
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">📄 Sources</h2>
+        <span class="source-count" id="source-count">0</span>
+      </div>
+      <div class="source-list" id="source-list">
+        <div class="empty-state" id="sources-empty">
+          <p>No documents uploaded yet</p>
+          <p class="empty-hint">Upload PDFs, DOCX, or TXT files to get started</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center: Chat -->
+    <section class="chat-area" id="chat-area">
+      <div class="chat-messages" id="chat-messages">
+        <div class="welcome-message" id="welcome-message">
+          <h2>Welcome to your Research Assistant</h2>
+          <p>Upload course materials, then ask questions.<br>Every answer includes source citations.</p>
+          <div class="welcome-steps">
+            <div class="step"><span class="step-num">1</span><span>Upload documents (PDF, DOCX, TXT)</span></div>
+            <div class="step"><span class="step-num">2</span><span>Ask questions about your materials</span></div>
+            <div class="step"><span class="step-num">3</span><span>Get cited answers from your sources</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-input-container" id="chat-input-container">
+        <form class="chat-input-form" id="chat-form">
+          <div class="input-wrapper">
+            <textarea id="question-input" class="chat-input" placeholder="Ask a question about your uploaded materials..." rows="1" maxlength="2000"></textarea>
+            <button type="submit" class="send-btn" id="send-btn" title="Send question">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+            </button>
+          </div>
+          <p class="input-hint">Press Enter to send · Shift+Enter for new line</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Right: Upload panel -->
+    <aside class="upload-panel" id="upload-panel">
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">⬆️ Upload</h2>
+      </div>
+      <div class="drop-zone" id="drop-zone">
+        <div class="drop-zone-content">
+          <p class="drop-text">Drop files here</p>
+          <p class="drop-hint">or click to browse</p>
+          <p class="drop-formats">PDF, DOCX, TXT · max 50 MB</p>
+        </div>
+        <input type="file" id="file-input" accept=".pdf,.docx,.txt" hidden>
+      </div>
+      <div class="upload-progress" id="upload-progress" style="display:none;">
+        <div class="progress-header">
+          <span class="progress-filename" id="progress-filename"></span>
+          <span class="progress-percent" id="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+        <p class="progress-status" id="progress-status">Uploading...</p>
+      </div>
+      <div class="upload-history" id="upload-history"></div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
